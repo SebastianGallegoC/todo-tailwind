@@ -1,0 +1,13 @@
+services:
+  web:
+    image: gallegoc/proyecto-tailwind:latest
+    container_name: proyecto-tailwind-web
+    ports:
+      - "8082:80"   
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

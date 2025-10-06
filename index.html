@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo Client – Tailwind</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+    <header class="max-w-5xl mx-auto px-4 py-8">
+      <h1 class="text-3xl font-bold tracking-tight">To Do List – Tailwind</h1>
+
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pb-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+        <h2 class="text-xl font-semibold mb-4">Listar todos</h2>
+        <button id="btnList"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 active:scale-[.99]">
+          GET /todos
+        </button>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+        <h2 class="text-xl font-semibold mb-4">Consultar por ID</h2>
+
+        <label for="getId" class="block text-sm font-medium mb-1">ID</label>
+        <input id="getId" placeholder="Ingrese el ID de la tarea que quiera buscar"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3" />
+        <button id="btnGet"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">
+          GET /todos/{id}
+        </button>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5" id="createSection">
+        <h2 class="text-xl font-semibold mb-2">Crear tarea</h2>
+
+        <label for="createTitle" class="block text-sm font-medium mb-1">Título</label>
+        <input id="createTitle" type="text" placeholder="Ingrese el titulo de la tarea"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3" />
+
+        <label for="createDescription" class="block text-sm font-medium mb-1">Descripción</label>
+        <textarea id="createDescription" rows="4" placeholder="Ingrese la descripción de la tarea"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3"></textarea>
+
+        <label for="createPriority" class="block text-sm font-medium mb-1">Prioridad (número)</label>
+        <input id="createPriority" type="number" inputmode="numeric" placeholder="Ingrese la prioridad de la tarea" min="1" max="3"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4" />
+
+        <button id="btnCreate"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">
+          Crear tarea (POST)
+        </button>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5" id="updateSection">
+        <h2 class="text-xl font-semibold mb-2">Actualizar tarea</h2>
+
+        <label for="updateId" class="block text-sm font-medium mb-1">ID</label>
+        <input id="updateId" placeholder="Ingrese el ID de la tarea a actualizar"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3" />
+
+        <label for="updateTitle" class="block text-sm font-medium mb-1">Título (opcional)</label>
+        <input id="updateTitle" type="text" placeholder="Nuevo título (dejar vacío para no cambiar)"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3" />
+
+        <label for="updateDescription" class="block text-sm font-medium mb-1">Descripción (opcional)</label>
+        <textarea id="updateDescription" rows="4" placeholder="Nueva descripción (dejar vacío para no cambiar)"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3"></textarea>
+
+        <label for="updateIsCompleted" class="block text-sm font-medium mb-1">Estado (opcional)</label>
+        <select id="updateIsCompleted"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3">
+          <option value="__nochange__" selected>— sin cambio —</option>
+          <option value="true">Completada (true)</option>
+          <option value="false">Pendiente (false)</option>
+        </select>
+
+        <label for="updatePriority" class="block text-sm font-medium mb-1">Prioridad (número, opcional)</label>
+        <input id="updatePriority" type="number" inputmode="numeric" placeholder="Ej: 1 (dejar vacío para no cambiar)" min="1" max="3"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4" />
+
+        <button id="btnUpdate"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-600 text-white hover:bg-amber-700">
+          Actualizar (PUT)
+        </button>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+        <h2 class="text-xl font-semibold mb-4">Eliminar</h2>
+        <label for="deleteId" class="block text-sm font-medium mb-1">ID</label>
+        <input id="deleteId" placeholder="ej: 1"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3" />
+        <button id="btnDelete"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-600 text-white hover:bg-rose-700">
+          DELETE /todos/{id}
+        </button>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5 md:col-span-2">
+        <h2 class="text-xl font-semibold mb-3">Resultado</h2>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span id="status"
+                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+            status: –
+          </span>
+          <span id="timing" class="text-sm text-slate-500"></span>
+        </div>
+
+        <h3 class="font-semibold mb-2">Respuesta JSON</h3>
+        <pre id="output" class="overflow-auto bg-slate-900 text-slate-100 rounded-lg p-4 text-sm">—</pre>
+
+        <h3 class="font-semibold mt-6 mb-2">cURL equivalente</h3>
+        <pre id="curl" class="overflow-auto bg-slate-900 text-slate-100 rounded-lg p-4 text-sm">—</pre>
+      </section>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
